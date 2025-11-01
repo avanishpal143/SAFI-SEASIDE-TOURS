@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Safi Seaside Tours Color Palette */
+    --background: 48 43% 95%; /* Coastal Sand */
+    --foreground: 210 100% 12%; /* Primary Navy */
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 12%;
+
+    --primary: 210 100% 12%; /* Deep Navy Blue */
+    --primary-foreground: 48 43% 95%; /* Coastal Sand */
+
+    --secondary: 176 39% 46%; /* Coastal Teal */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 176 20% 85%;
+    --muted-foreground: 210 50% 25%;
+
+    --accent: 0 100% 71%; /* Lobster Red */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 176 20% 85%;
+    --input: 176 20% 85%;
+    --ring: 176 39% 46%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradient tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(210 100% 12% / 0.9), hsl(176 39% 46% / 0.8));
+    --gradient-card: linear-gradient(to bottom, hsl(0 0% 100%), hsl(48 43% 98%));
+    
+    /* Shadow tokens */
+    --shadow-card: 0 4px 20px hsl(210 100% 12% / 0.08);
+    --shadow-hover: 0 8px 30px hsl(176 39% 46% / 0.15);
+    
+    /* Transition */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 100% 12%;
+    --foreground: 48 43% 95%;
+
+    --card: 210 80% 15%;
+    --card-foreground: 48 43% 95%;
+
+    --popover: 210 80% 15%;
+    --popover-foreground: 48 43% 95%;
+
+    --primary: 48 43% 95%;
+    --primary-foreground: 210 100% 12%;
+
+    --secondary: 176 39% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 50% 20%;
+    --muted-foreground: 176 20% 70%;
+
+    --accent: 0 100% 71%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 48 43% 95%;
+
+    --border: 210 50% 20%;
+    --input: 210 50% 20%;
+    --ring: 176 39% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+}
